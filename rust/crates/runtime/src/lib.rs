@@ -21,6 +21,9 @@ mod hooks;
 mod json;
 mod lane_events;
 pub mod lsp_client;
+pub mod lsp_discovery;
+pub mod lsp_process;
+pub mod lsp_transport;
 mod mcp;
 mod mcp_client;
 pub mod mcp_lifecycle_hardened;
@@ -66,9 +69,9 @@ pub use compact::{
 };
 pub use config::{
     suppress_config_warnings_for_json_mode, ConfigEntry, ConfigError, ConfigFileReport,
-    ConfigFileStatus, ConfigInspection, ConfigLoader, ConfigSource, McpConfigCollection,
-    McpInvalidServerConfig, McpManagedProxyServerConfig, McpOAuthConfig, McpRemoteServerConfig,
-    McpSdkServerConfig, McpServerConfig, McpStdioServerConfig, McpTransport,
+    ConfigFileStatus, ConfigInspection, ConfigLoader, ConfigSource, LspServerConfig,
+    McpConfigCollection, McpInvalidServerConfig, McpManagedProxyServerConfig, McpOAuthConfig,
+    McpRemoteServerConfig, McpSdkServerConfig, McpServerConfig, McpStdioServerConfig, McpTransport,
     McpWebSocketServerConfig, OAuthConfig, ProviderFallbackConfig, ResolvedPermissionMode,
     RulesImportConfig, RuntimeConfig, RuntimeFeatureConfig, RuntimeHookCommand, RuntimeHookConfig,
     RuntimePermissionRuleConfig, RuntimePluginConfig, ScopedMcpServerConfig,
@@ -99,6 +102,11 @@ pub use lane_events::{
     LaneEventBlocker, LaneEventBuilder, LaneEventMetadata, LaneEventName, LaneEventStatus,
     LaneFailureClass, LaneOwnership, SessionIdentity, ShipMergeMethod, ShipProvenance,
     WatcherAction,
+};
+pub use lsp_discovery::{
+    check_lsp_availability, command_exists_on_path, discover_available_servers,
+    find_server_for_file, format_install_prompt, known_lsp_servers, InstallInstruction,
+    LspInstallAction, LspServerDescriptor,
 };
 pub use mcp::{
     mcp_server_signature, mcp_tool_name, mcp_tool_prefix, normalize_name_for_mcp,
