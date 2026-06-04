@@ -154,6 +154,12 @@ struct DeprecatedField {
     replacement: &'static str,
 }
 
+/// Canonical list of valid top-level settings keys for `settings.json`.
+///
+/// This array is the single source of truth used by config validation; every
+/// supported top-level key (including `subagentModel`, `provider`,
+/// `trustedRoots`, `rulesImport`, etc.) must appear here with its expected
+/// type. Add new top-level settings keys to this list.
 const TOP_LEVEL_FIELDS: &[FieldSpec] = &[
     FieldSpec {
         name: "$schema",
@@ -214,6 +220,10 @@ const TOP_LEVEL_FIELDS: &[FieldSpec] = &[
     FieldSpec {
         name: "provider",
         expected: FieldType::Object,
+    },
+    FieldSpec {
+        name: "subagentModel",
+        expected: FieldType::String,
     },
     FieldSpec {
         name: "rulesImport",
